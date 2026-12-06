@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>競馬ダッシュボード（プロトタイプ）— 2026年12月6日</title>
+<style>
+:root{--bg:#0e1512;--card:#182420;--card2:#1f2f28;--text:#e9f2ec;--muted:#9db8a9;--accent:#d4af37;--green:#3fa46a;--border:#2b4036}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;line-height:1.7}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 14px 56px}
+header.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;border-bottom:2px solid var(--accent);padding-bottom:10px}
+h1{font-size:1.5rem;margin:0}
+.date{color:var(--muted)}
+.proto{margin-left:auto;background:var(--accent);color:#141414;font-weight:700;border-radius:999px;padding:2px 12px;font-size:.8rem}
+h2{font-size:1.15rem;margin:34px 0 12px;padding-left:10px;border-left:5px solid var(--green)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.kpi .label{color:var(--muted);font-size:.8rem}
+.kpi .big{font-size:1.6rem;font-weight:800}
+.kpi .sub{font-size:.85rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;font-size:.92rem}
+th{background:var(--card2);color:var(--muted);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.horse{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.horse .name{font-weight:800;font-size:1.05rem}
+.horse .meta{color:var(--muted);font-size:.8rem}
+.horse p{margin:6px 0 0;font-size:.88rem}
+.tag{display:inline-block;background:var(--card2);border:1px solid var(--border);border-radius:999px;padding:0 8px;font-size:.72rem;color:var(--muted);margin-right:4px}
+ul.news{list-style:none;padding:0;margin:0}
+ul.news li{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:.92rem}
+a{color:var(--accent)}
+.note{color:var(--muted);font-size:.85rem}
+.win{color:var(--accent);font-weight:800}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <h1>🏇 競馬ダッシュボード</h1>
+  <span class="date">2026年12月6日（日）</span>
+  <span class="proto">PROTOTYPE</span>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><div class="label">本日のメイン（中京11R）</div><div class="big">チャンピオンズC</div><div class="sub">勝ち馬：ミッキーファイト（1番人気）</div></div>
+  <div class="kpi"><div class="label">次のG1まで</div><div class="big">あと7日</div><div class="sub">阪神ジュベナイルフィリーズ（12月13日・阪神）</div></div>
+  <div class="kpi"><div class="label">阪神JF 登録頭数</div><div class="big">24頭</div><div class="sub">フルゲート18頭／除外発生見込み</div></div>
+  <div class="kpi"><div class="label">本日の地方競馬メモ</div><div class="big">佐賀は中止</div><div class="sub">第4競走以降、天候不良のため取り止め</div></div>
+</div>
+
+<h2>本日のメイン結果 — チャンピオンズカップ（G1・中京ダート1800m）</h2>
+<table>
+<tr><th>着順</th><th>馬名</th><th>騎手</th><th>人気</th><th>備考</th></tr>
+<tr><td class="win">1</td><td>ミッキーファイト</td><td>戸崎圭太</td><td>1</td><td>タイム1:50.0（重）。JRA・G1初制覇、兄ジュンライトボルトに続く兄弟制覇</td></tr>
+<tr><td>2</td><td>ウィルソンテソーロ</td><td>川田将雅</td><td>4</td><td>アタマ差。同レース4年連続2着でラストラン</td></tr>
+<tr><td>3</td><td>パイロマンサー</td><td>C.ルメール</td><td>7</td><td>ハナ差。3歳馬が逃げ粘る</td></tr>
+<tr><td colspan="5" class="note">連覇を狙ったダブルハートボンドは13着、シルバーレシオは6着。</td></tr>
+</table>
+
+<h2>今週のメインレース — 阪神ジュベナイルフィリーズ（12月13日・阪神芝1600m）注目馬</h2>
+<div class="grid">
+  <div class="horse"><div class="name">プルヴィナル</div><div class="meta">想定：C.ルメール</div><p>2戦2勝でアルテミスS制覇の中心候補。新馬は芝1800m勝ちで距離の融通も利く。</p><span class="tag">無敗</span><span class="tag">重賞勝ち</span></div>
+  <div class="horse"><div class="name">ジーティーマイカ</div><div class="meta">想定：松山弘平</div><p>2戦2勝、中京2歳Sを1分19秒7で制覇。初の1600mと中14週の間隔が焦点。</p><span class="tag">無敗</span><span class="tag">重賞勝ち</span></div>
+  <div class="horse"><div class="name">フェリチタ</div><div class="meta">騎手未定</div><p>函館2歳Sの勝ち馬。前走ファンタジーSは同タイムの2着。初のマイルが鍵。</p><span class="tag">重賞勝ち</span></div>
+  <div class="horse"><div class="name">シティオブドリーム</div><div class="meta">想定：横山典弘</div><p>アルテミスS3着、阪神芝1600mの野路菊Sでも2着。同舞台の実績が強み。</p><span class="tag">コース実績</span></div>
+  <div class="horse"><div class="name">ローズサルーテ</div><div class="meta">想定：小林美駒</div><p>アルテミスSで10番人気ながら0.2秒差の2着に追い込んだ末脚が魅力。</p><span class="tag">穴候補</span></div>
+  <div class="horse"><div class="name">コスモハナミズキ</div><div class="meta">想定：佐々木大輔</div><p>札幌2歳Sで逃げて2着のスタミナ型。中13週の休み明け、距離短縮への対応が焦点。</p><span class="tag">先行</span></div>
+</div>
+<p class="note">登録は全24頭：上記のほか、イモージェン、シルバーウィル、リサナウト、ラムラベイ、ルークウォーム、ティアラード、セーニョレガーレ、タプティ、ビップヴィーナス、テンタシオン、ルミナレーヌ、ワンダフルワールド、ルージュセレーノ、レイクイーン、タンタフェリチア、サルーミアモール、プリンキピッサ、ラプチュラス。想定騎手は12月6日時点。</p>
+
+<h2>G1カウントダウンと年末の流れ</h2>
+<table>
+<tr><th>日付</th><th>レース</th><th>場所・条件</th><th>メモ</th></tr>
+<tr><td>12月13日</td><td>阪神ジュベナイルフィリーズ</td><td>阪神・芝1600m</td><td>登録24頭。同日に香港国際競走（シャティン）も開催、日本馬9頭が参戦予定</td></tr>
+<tr><td>12月20日</td><td>朝日杯フューチュリティS</td><td>阪神・芝1600m</td><td>登録19頭。無敗馬ブラッドバローズ、ブルージェイ、レッチュベルクが中心</td></tr>
+<tr><td>12月27日</td><td>有馬記念</td><td>中山・芝2500m</td><td>ファン投票第2回中間発表：1位ダノンデサイル、2位ロブチェン、3位クロワデュノール</td></tr>
+</table>
+
+<h2>海外競馬カレンダー（地域別）</h2>
+<table>
+<tr><th>地域</th><th>日付</th><th>レース・話題</th></tr>
+<tr><td>欧州（香港含む）</td><td>12月13日</td><td>香港国際競走（シャティン）。カーインライジングは疝痛の経過観察中で出走可否は未定</td></tr>
+<tr><td>欧州</td><td>12月26日</td><td>キングジョージ6世チェイス（英ケンプトン・障害G1）。27頭が登録</td></tr>
+<tr><td>アメリカ</td><td>2027年1月30日</td><td>ペガサスワールドカップ（ガルフストリーム）。BCディスタフ覇者ナイトロジェンも参戦表明</td></tr>
+<tr><td>豪州</td><td>12月12日</td><td>パース「ザ・ピナクルズ」最終日、G3ザ・ゴールドラッシュ</td></tr>
+<tr><td>アジア</td><td>12月6日</td><td>韓国グランプリ（ソウル）。結果は本プロトタイプ作成時点で未確認</td></tr>
+<tr><td>その他</td><td>2027年2月6日</td><td>サウジカップ（リヤド）。予備登録は12月9日締め切り</td></tr>
+</table>
+
+<h2>ニュース（海外中心・出典リンクつき）</h2>
+<h3>欧州（香港を含む）</h3>
+<ul class="news">
+<li><strong>ティングルクリークチェイスはイルエタトンが連覇</strong> — 英サンダウンの障害G1をジョンボンに4馬身3/4差で快勝。来年3月のチェルトナム連覇が目標です。<a href="https://www.sportinglife.com/racing/news/il-etait-temps-won-the-betfair-tingle-creek-chase-for-the-second-year-running/235873">Sporting Life</a></li>
+<li><strong>ジョンダーカンチェイスはファイナルデマンドが接戦を制す</strong> — 出走9頭すべてがマリンズ厩舎所属という異例のG1をクビ差で勝利。<a href="https://www.sportinglife.com/racing/news/john-durkan-chase-report-reaction-and-free-replay-as-final-demand-downs-fact-to-file/235603">Sporting Life</a></li>
+<li><strong>キングジョージ6世チェイスは12月26日にケンプトンで開催</strong> — 27頭が登録され、キッツビューエルが前売り1番人気です。<a href="https://horseacademy.com/en/trends/king-george-vi-chase">Horse Academy</a></li>
+<li><strong>【香港】カーインライジングが疝痛を発症、香港スプリント出走は未定</strong> — 3連覇を目指す絶対王者。香港ジョッキークラブが経過観察中と発表しました。<a href="https://www.bloodhorse.com/horse-racing/articles/296423/colic-could-sideline-ka-ying-rising-from-hk-sprint">BloodHorse</a></li>
+<li><strong>【香港】カーインライジング、疝痛から一夜明けてキャンターを完了</strong> — 臨床パラメータも正常との続報。出走の可能性は残されています。<a href="https://www.thoroughbreddailynews.com/ka-ying-rising-still-in-the-longines-hkir-running-after-positive-bulletin/">Thoroughbred Daily News</a></li>
+<li><strong>【香港】香港国際競走に日本馬9頭が参戦予定</strong> — スプリント4頭、マイル2頭、カップ3頭。JRAは3競走で馬券を発売します。<a href="https://news.livedoor.com/article/detail/32963417/">ライブドアニュース</a></li>
+</ul>
+<h3>アメリカ</h3>
+<ul class="news">
+<li><strong>シガーマイルはディスコタイムが快勝</strong> — 再建ベルモントパークでの初開催を1分34秒04で制覇。陣営はサウジカップも視野に。<a href="https://www.bloodhorse.com/horse-racing/articles/296434/disco-time-shines-brightly-in-cigar-mile">BloodHorse</a></li>
+<li><strong>BCディスタフ覇者ナイトロジェンがペガサスWCで牡馬に挑戦へ</strong> — 1月30日の大一番を目標にすると陣営が明言しました。<a href="https://www.horseracingnation.com/news/Casse_confirms_that_Nitrogen_is_pointed_to_Pegasus_World_Cup_123">Horse Racing Nation</a></li>
+<li><strong>フォージドスティールはペガサスWCを目標に前哨戦から始動</strong> — 12月26日のG3を叩いて大一番へ向かう計画です。<a href="https://www.bloodhorse.com/horse-racing/articles/296411/forged-steel-on-target-for-pegasus-big-cap">BloodHorse</a></li>
+<li><strong>年末のG1マリブSは12月26日、サンタアニタ開幕日の目玉に</strong> — グラット厩舎は2頭出しを検討しています。<a href="https://www.drf.com/news/glatt-could-have-pair-malibu">Daily Racing Form</a></li>
+</ul>
+<h3>豪州</h3>
+<ul class="news">
+<li><strong>ノーザリーSはザンバルドが逃げ切り</strong> — 圧倒的1番人気コズミッククルセイダーを破る波乱。勝ち馬は疝痛を乗り越えてのG1初制覇でした。<a href="https://www.racing.com/news/2026/12/05/news-shinn-special-sees-zambardo-cause-northerly-upset-051226">Racing.com</a></li>
+<li><strong>パースの「ザ・ピナクルズ」は残すは12月12日のフィナーレ</strong> — G1・3競走が終了し、最終日はG3ザ・ゴールドラッシュです。<a href="https://qldtipperracing.com.au/blog/the-pinnacles-2026">QTR Blog</a></li>
+<li><strong>年明けのパースカップではコズミッククルセイダーが人気の中心</strong> — ノーザリーSで敗れたものの今季G1・3勝の実績が評価されています。<a href="https://www.straitstimes.com/sport/racing/cosmic-crusader-is-chasing-yet-another-feature-success">The Straits Times</a></li>
+</ul>
+<h3>アジア</h3>
+<ul class="news">
+<li><strong>韓国の年度代表決定戦「グランプリ」は本日12月6日にソウルで開催</strong> — ガンプンマが本命視され、「ソウル対釜山」の構図が話題です（結果は作成時点で未確認）。<a href="https://biz.heraldcorp.com/article/10958724">Korea Herald Biz</a></li>
+<li><strong>韓国グランプリの注目馬：ガンプンマは現役最高レーティング120</strong> — 対するグローバルヒットは韓国競馬史上最高の獲得賞金を誇ります。<a href="https://korearacing.live/category/racing-previews/">Horse Racing in Korea</a></li>
+<li><strong>インド・ムンバイシーズンが開幕</strong> — 年末にインディアン1000ギニー（20日）と2000ギニー（27日）のクラシックが組まれています。<a href="https://www.mid-day.com/sports/other-sports/article/and-they-re-off-mumbai-season-gallops-in-on-sunday-23661550">Mid-Day</a></li>
+</ul>
+<h3>その他</h3>
+<ul class="news">
+<li><strong>サウジカップは2027年2月6日にリヤドで開催、総賞金2000万ドル</strong> — 優勝賞金は1000万ドル。各国の参戦馬は今後明らかになる見込みです。<a href="https://www.justhorseracing.com.au/saudi-cup">Just Horse Racing</a></li>
+<li><strong>ドバイレーシングカーニバルが進行中</strong> — 12月18日は三大フィーチャー開催のひとつ「フェスティブフライデー」です。<a href="https://dubaitweet.com/dubai-racing-carnival-2026-2027/">DubaiTweet</a></li>
+<li><strong>南米の大一番、カルロスペレグリーニ大賞は12月12日にアルゼンチンで開催</strong> — 大陸最高峰の芝中長距離戦です。<a href="https://www.worldhorseracing.com/races/gran-premio-carlos-pellegrini">World Horse Racing</a></li>
+<li><strong>南アフリカでは12月12日にケープギニー（G1）が開催予定</strong> — ケニルワース競馬場の3歳マイル戦です。<a href="https://content.tab.co.za/major-races/">TAB South Africa</a></li>
+</ul>
+<h3>国内（大きな話題のみ）</h3>
+<ul class="news">
+<li><strong>チャンピオンズカップはミッキーファイトが優勝、JRA・G1初制覇</strong> — ウィルソンテソーロは4年連続2着でラストランとなりました。<a href="https://www.nikkei.com/article/DGXZQODH060C70W6A201C2000000/">日本経済新聞</a></li>
+<li><strong>武豊騎手、史上初のJRA通算26000回騎乗を達成</strong> — 通算4700勝まであと1勝です。<a href="https://umatoku.hochi.co.jp/articles/20261205-OHT1T51102.html">UMATOKU（スポーツ報知）</a></li>
+<li><strong>有馬記念ファン投票、第2回中間発表でもダノンデサイルが首位</strong> — 最終結果は12月10日に発表されます。<a href="https://umatoku.hochi.co.jp/articles/20261203-OHT1T51171.html">UMATOKU（スポーツ報知）</a></li>
+</ul>
+
+<h2>予想の記録</h2>
+<table>
+<tr><th>日付</th><th>レース</th><th>本命</th><th>結果</th></tr>
+<tr><td>12月6日</td><td>佐賀11R SAGAリベンジャーズ極選</td><td>◎12 ケイツーコルーニ</td><td>天候不良のため開催中止（第4競走以降取り止め）。予想は不成立</td></tr>
+</table>
+<p class="note">このページはプロトタイプです。毎日朝に自動生成し、GitHub Pagesにデプロイする運用を想定しています。データは2026年12月6日時点の公開情報に基づきます。</p>
+</div>
+</body>
+</html>
